@@ -1,0 +1,13 @@
+#!/bin/bash
+
+CUR_WORKSPACE=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused)' | jq -r '.current_workspace')
+
+if [ "$1" == "prev" ] && [ $(("$CUR_WORKSPACE" % 10)) -gt 1 ]; then
+    TO_WORKSPACE=$(("$CUR_WORKSPACE" - 1))
+    swaysome focus $TO_WORKSPACE
+# todo: the 9->10 case doesn't work cuz swaysome uses 10's place as output
+# number (so its 19 -> 20 which breaks this), so only 9 allowed for now
+elif [ "$1" == "next" ] && [ $(("$CUR_WORKSPACE" % 10)) -lt 9 ]; then
+    TO_WORKSPACE=$(("$CUR_WORKSPACE" + 1))
+    swaysome focus $TO_WORKSPACE
+fi

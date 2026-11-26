@@ -1,6 +1,7 @@
-{ pkgs, config, ... }: {
+{ pkgs, pkgsUnstable, config, ... }: {
   programs.ghostty = {
     enable = true;
+    package = pkgsUnstable.ghostty; # Ghostty 1.4.0 has `gtk-horizontal-tab-scroll`
     enableZshIntegration = true;
     # Spawns app-com.mitchellh.ghostty.service at graphical-session.target, to
     # make gtk-single-instance work immediately instead of after first window
@@ -87,6 +88,7 @@
       gtk-tabs-location = bottom
       gtk-toolbar-style = raised
       gtk-wide-tabs = false
+      gtk-horizontal-tab-scroll = false
       window-new-tab-position = end
       app-notifications = no-clipboard-copy
       gtk-custom-css = ${customCSS}

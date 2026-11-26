@@ -12,12 +12,14 @@
     "file://${home}/Pictures"
     "file://${home}/dev"
     "file://${home}/dev/formula-slug"
+    "file://${home}/dev/UCSC"
     "file://${home}/.config"
     "file://${home}/.local/share"
   ] ++ lib.optionals (config.host.hostname == "pc") [
     "file:///mnt/windows"
     "file:///mnt/SecondaryDrive"
   ];
+  xdg.configFile."gtk-3.0/bookmarks".force = true;
 
   # Make thunar side panel a different color than the main panel
   # TODO: somehow get ride of those ugly grey border lines?

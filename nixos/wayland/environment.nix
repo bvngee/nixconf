@@ -6,7 +6,7 @@
     pkgs.writeShellScript "wayland-session-wrapper" (lib.concatStringsSep "\n\n\n" [
       ''
         # Toolkit-specific environment variables
-        export GDK_BACKEND=wayland,x11
+        export GDK_BACKEND=wayland
         export QT_QPA_PLATFORM="wayland;xcb"
         export QT_AUTO_SCREEN_SCALE_FACTOR=1
         export QT_WAYLAND_DISABLE_WINDOWDECORATION=1

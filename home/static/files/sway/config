@@ -1,0 +1,228 @@
+exec "systemctl --user import-environment --all; systemctl --user reset-failed; systemctl --user start sway-session.target"
+# This version should work again after sway >0.6.1:
+# exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
+exec swaymsg -mt subscribe '[]' || true && systemctl --user stop sway-session.target
+
+
+exec app2unit -t service -s a -- dunst
+exec app2unit -t service -s a -- ironbar
+exec app2unit -t service -s b -- wlsunset -S 5:00 -s 22:00 -d 600 -t 4500
+exec app2unit -t service -s s -- thunar --daemon
+exec app2unit -t service -s b -- wayland-pipewire-idle-inhibit
+exec app2unit -t service -s s -- polkit-mate-authentication-agent-1
+
+# Set up Swaysome workspace groups on each monitor
+exec swaysome init 1
+
+# Monitors at my desk in Santa Cruz
+output "Dell Inc. DELL U2520D 27K8923" mode 2560x1440 pos 1920 1350 scale 1
+output "Dell Inc. DELL U2520D 8SH8923" mode 2560x1440 pos 4480 950 scale 1 transform 270
+# Precision internal display
+output "AU Optronics 0x4F9B" position 635 1710 scale 1.333
+# Latitude internal display
+#output "LG Display 0x0665" disable
+# Zerothink internal display
+#output "Lenovo Group Limited 0x40BA" disable
+
+# Request adaptive sync where the output supports it
+output * adaptive_sync on
+
+# Swaybg background
+output * background ~/Pictures/alena-aenami-budapest.jpg fit
+
+
+input type:keyboard {
+    xkb_layout "us,us"
+    xkb_variant ",intl"
+    xkb_options "grp:alts_toggle"
+    xkb_numlock disabled
+    repeat_rate 25
+    repeat_delay 300
+}
+
+input type:touchpad {
+    dwt disabled
+    click_method button_areas
+    tap disabled
+    drag disabled
+    pointer_accel 0.2
+}
+
+input type:pointer {
+    pointer_accel 0
+}
+
+focus_follows_mouse yes
+focus_on_window_activation focus
+mouse_warping none
+
+# todo: These names prolly wrong for sway
+input "dll07b0:01-044e:120b" {
+    dwt enabled
+}
+input "ven_0488:00-0488:1063-touchpad" {
+    dwt enabled
+}
+
+
+gaps inner 10
+gaps outer 0
+gaps top -5
+# gaps right 5
+# gaps bottom 5
+# gaps left 5
+
+
+default_orientation auto
+workspace_layout default
+
+default_border none
+hide_edge_borders none
+
+blur enable
+blur_xray disable
+blur_passes 3
+blur_radius 4
+blur_brightness 1
+blur_noise 0.01
+blur_contrast 1
+
+shadows enable
+shadows_on_csd enable
+shadow_blur_radius 20
+shadow_offset 0 2
+shadow_color #00000030
+
+corner_radius 0
+animation_duration_ms 80
+
+client.focused          #00000000 #00000000 #ffffff #00000000 #00000000
+client.focused_inactive #00000000 #00000000 #aaaaaa #00000000 #00000000
+client.unfocused        #00000000 #00000000 #888888 #00000000 #00000000
+client.urgent           #ea6962   #ea6962   #ffffff #ea6962   #ea6962
+
+
+# Blur some layers (wlr-layer-shell)
+layer_effects "notifications" {
+    blur enable;
+    blur_ignore_transparent enable;
+    shadows enable;
+}
+layer_effects "ironbar" {
+    blur disable;
+    # blur_ignore_transparent disable;
+    shadows disable;
+}
+
+# Floating and centered dialogs
+for_window [app_id="^xdg-desktop-portal.*"] floating enable
+for_window [title="^Open Folder$"] floating enable
+for_window [app_id="^org\.kde\.polkit-kde-authentication-agent-1$"] floating enable
+for_window [title="^Firefox — Sharing Indicator$"] floating enable
+for_window [title="^Picture-in-Picture$"] floating enable, resize set 500 300
+for_window [title="^Open File.*"] floating enable
+for_window [title="^Open Folder.*"] floating enable
+for_window [title="^Select a File.*"] floating enable
+for_window [title="^Save As.*"] floating enable
+for_window [title="^Library.*"] floating enable
+for_window [app_id="^com\.gabm\.satty$"] floating enable
+for_window [app_id="^thunar$"] floating enable, resize set 1100 700, move position center
+for_window [app_id="^org\.kde\.dolphin$"] floating enable, resize set 1100 700, move position center
+for_window [title="^Extension: \(Bitwarden - Free Password Manager\)"] floating enable
+for_window [title="^Ghostty Floating$"] floating enable, resize set 1000 600, move position center
+
+for_window [app_id="^(mpv|.+exe)$"] inhibit_idle focus
+for_window [app_id="^firefox$" title=".*YouTube.*"] inhibit_idle focus
+
+### Variables / application bindings
+bindsym Super+q exec ghostty +new-window
+bindsym Super+Shift+q exec ghostty +new-window --title="Ghostty Floating"
+bindsym Super+e exec thunar
+bindsym Super+w exec app2unit -s a -- firefox
+bindsym Super+space exec fuzzel --launch-prefix='app2unit --fuzzel-compat -s a --'
+
+### Media / hardware keys
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioPrev exec playerctl previous
+bindsym XF86AudioNext exec playerctl next
+bindsym --locked XF86MonBrightnessUp exec brightnessctl s 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl s 5%-
+bindsym Print exec ~/.local/bin/screenshot
+bindsym Ctrl+Print exec ~/.local/bin/screenshotFull
+bindsym --locked Mod1+F5 exec playerctl previous
+bindsym --locked Mod1+F6 exec playerctl next
+bindsym --locked Mod1+F7 exec playerctl play-pause
+
+### Window actions
+bindsym Super+d kill
+bindsym Super+v floating toggle
+bindsym Super+Shift+p sticky toggle
+bindsym Super+x layout toggle split
+bindsym Super+f fullscreen toggle
+bindsym Super+Ctrl+Alt+Backspace exit
+
+
+### Workspaces
+# bindsym $mod+1 workspace number 1
+bindsym Super+1 exec "swaysome focus 1"
+bindsym Super+2 exec "swaysome focus 2"
+bindsym Super+3 exec "swaysome focus 3"
+bindsym Super+4 exec "swaysome focus 4"
+bindsym Super+5 exec "swaysome focus 5"
+bindsym Super+6 exec "swaysome focus 6"
+bindsym Super+7 exec "swaysome focus 7"
+bindsym Super+8 exec "swaysome focus 8"
+bindsym Super+9 exec "swaysome focus 9"
+bindsym Super+0 exec "swaysome focus 10"
+
+# bindsym Super+Shift+1 move container to workspace number 1
+bindsym Super+Shift+1 exec "swaysome move 1"
+bindsym Super+Shift+2 exec "swaysome move 2"
+bindsym Super+Shift+3 exec "swaysome move 3"
+bindsym Super+Shift+4 exec "swaysome move 4"
+bindsym Super+Shift+5 exec "swaysome move 5"
+bindsym Super+Shift+6 exec "swaysome move 6"
+bindsym Super+Shift+7 exec "swaysome move 7"
+bindsym Super+Shift+8 exec "swaysome move 8"
+bindsym Super+Shift+9 exec "swaysome move 9"
+bindsym Super+Shift+0 exec "swaysome move 10"
+
+### Focus / move containers
+bindsym Super+Ctrl+h move left
+bindsym Super+Ctrl+j move down
+bindsym Super+Ctrl+k move up
+bindsym Super+Ctrl+l move right
+
+bindsym Super+h focus left
+bindsym Super+l focus right
+bindsym Super+k focus up
+bindsym Super+j focus down
+bindsym Super+Left focus left
+bindsym Super+Right focus right
+bindsym Super+Up focus up
+bindsym Super+Down focus down
+
+### Cycle workspaces on the current output
+bindsym --whole-window Super+Shift+BTN_RIGHT exec workspace_sway next
+bindsym --whole-window Super+Shift+BTN_LEFT exec workspace_sway prev
+bindsym Super+Shift+l exec workspace_sway next
+bindsym Super+Shift+h exec workspace_sway prev
+bindsym Super+Shift+j workspace back_and_forth
+
+### Focus monitor
+bindsym --whole-window Super+Ctrl+Shift+BTN_RIGHT focus output right
+bindsym --whole-window Super+Ctrl+Shift+BTN_LEFT focus output left
+bindsym Super+Ctrl+Shift+l focus output right
+bindsym Super+Ctrl+Shift+h focus output left
+
+### Mouse move / resize
+floating_modifier Super normal
+
+bindgesture swipe:3:left exec workspace_sway next
+bindgesture swipe:3:right exec workspace_sway prev
+
+bindsym Super+C reload

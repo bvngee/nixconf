@@ -110,7 +110,7 @@
     ];
 
   programs.zed-editor = {
-    enable = true;
+    enable = false; # Honestly annoying
     userSettings = {
       features.copilot = false;
       telemetry.metrics = false;

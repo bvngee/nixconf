@@ -1,0 +1,306 @@
+// vi: commentstring=//\ %s
+// Reload with:   niri msg action load-config-file
+
+// app2unit session slices (man systemd.special):
+// - app.slice (-s a): interactively launched applications like web browsers and
+//   text editors as well as non-critical services.
+// - session.slice (-s s): essential services and applications required for the
+//   session. These are services that either cannot be restarted easily or where
+//   latency issues may affect the interactivity of the system and applications.
+//   This includes the display server, screen readers and other services such as
+//   DBus or XDG portals.
+// - background.slice (-s b): services running low-priority background tasks.
+//   Examples include non-interactive tasks like file indexing or backup
+//   operations where latency is not important
+
+spawn-sh-at-startup "app2unit -t service -s b -- swaybg -i ~/Pictures/alena-aenami-budapest.jpg"
+spawn-sh-at-startup "app2unit -t service -s a -- dunst"
+spawn-sh-at-startup "app2unit -t service -s a -- ironbar"
+spawn-sh-at-startup "app2unit -t service -s b -- wlsunset -S 5:00 -s 22:00 -d 600 -t 4500"
+spawn-sh-at-startup "app2unit -t service -s s -- thunar --daemon"
+spawn-sh-at-startup "app2unit -t service -s b -- wayland-pipewire-idle-inhibit"
+spawn-sh-at-startup "app2unit -t service -s s -- polkit-mate-authentication-agent-1"
+
+
+// Monitors at my desk in Santa Cruz
+output "Dell Inc. DELL U2520D 27K8923" {
+    position x=1920 y=1350
+    scale 1
+}
+output "Dell Inc. DELL U2520D 8SH8923" {
+    position x=4480 y=950
+    scale 1
+    transform "270"
+}
+
+// Precision internal display.
+output "AU Optronics 0x4F9B" {
+    scale 1.333
+    position x=635 y=1710
+}
+
+// Zerothink internal display.
+output "Lenovo Group Limited 0x40BA Unknown" {
+    // off
+}
+
+
+input {
+    keyboard {
+        xkb {
+            layout "us,us"
+            variant ",intl"
+            options "grp:alts_toggle"
+        }
+        numlock
+        repeat-rate 25
+        repeat-delay 300
+    }
+
+    touchpad {
+        // Tap-to-click disabled; tap omitted.
+        drag false
+        // dwt omitted to preserve disable-while-typing=false.
+        // click-method defaults to button-areas rather than clickfinger.
+
+        natural-scroll
+        scroll-factor vertical=-1.0 horizontal=-1.0
+    }
+
+    mouse {
+        accel-speed -0.6
+    }
+
+    focus-follows-mouse
+}
+
+clipboard {
+    disable-primary
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+layout {
+    gaps 10
+
+    struts {
+        // left 64
+        // right 64
+        top -5
+        // bottom 5
+    }
+
+    center-focused-column "never"
+    default-column-width { proportion 1.0; }
+    always-center-single-column
+
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+
+    shadow {
+        on
+        softness 20
+        spread 0
+        offset x=0 y=0
+        color "#00000040"
+    }
+}
+
+blur {
+    passes 3
+    offset 0
+    noise 0.01
+    saturation 0.8
+}
+
+window-rule {
+    match app-id=r#"^(xdg-desktop-portal)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Open Folder)$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^(org\.kde\.polkit-kde-authentication-agent-1)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Firefox — Sharing Indicator)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Picture-in-Picture)$"#
+    open-floating true
+    default-window-height { fixed 300; }
+    default-column-width { fixed 500; }
+}
+window-rule {
+    match title=r#"^(Open File)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Open Folder)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Select a File)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Save As)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Library)(.*)$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^(com\.gabm\.satty)$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^(thunar)$"#
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 700; }
+}
+window-rule {
+    match app-id=r#"^(org\.kde\.dolphin)$"#
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 700; }
+}
+window-rule {
+    match title=r#"^(Extension: \(Bitwarden - Free Password Manager\) - — Mozilla Firefox)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Extension: \(Bitwarden - Free Password Manager\) - Bitwarden — Mozilla Firefox)$"#
+    open-floating true
+}
+window-rule {
+    match title=r#"^(Ghostty Floating)$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 600; }
+}
+
+layer-rule {
+    match namespace="^ironbar$"
+    background-effect {
+        blur true
+    }
+}
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop false
+}
+
+animations {
+    slowdown 1.0
+}
+
+
+binds {
+    // Application keybinds (Ghostty / thunar don't use app2unit here cuz they have daemons)
+    Mod+Q { spawn "ghostty" "+new-window"; }
+    Mod+Shift+Q { spawn "ghostty" "+new-window" "--title=Ghostty Floating"; }
+    Mod+E { spawn "thunar"; }
+    Mod+W { spawn "app2unit" "-s" "a" "--" "firefox"; }
+    Mod+Space { spawn "fuzzel" "--launch-prefix=app2unit --fuzzel-compat -s a --"; }
+
+    // Audio / media keys
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+" "-l" "1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_SOURCE@" "toggle"; }
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "s" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "s" "5%-"; }
+
+    Print { spawn "~/.local/bin/screenshot"; }
+    Ctrl+Print { spawn "~/.local/bin/screenshotFull"; }
+
+    Alt+F5 allow-when-locked=true { spawn "playerctl" "previous"; }
+    Alt+F6 allow-when-locked=true { spawn "playerctl" "next"; }
+    Alt+F7 allow-when-locked=true { spawn "playerctl" "play-pause"; }
+
+    // TODO: next release
+    // Mod pass-through=false {
+    //     release { toggle-overview; }
+    // }
+
+    // Close / floating / fullscreen / quit
+    Mod+D { close-window; }
+    Mod+V { toggle-window-floating; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Ctrl+Alt+Backspace { quit; }
+
+    // Move focus (vim keys and arrows)
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    // Mod+MouseLeft { focus-column-left; }
+    // Mod+MouseRight { focus-column-right; }
+    Mod+WheelScrollUp { focus-column-left; }
+    Mod+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp cooldown-ms=50 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown cooldown-ms=50 { focus-workspace-down; }
+    Mod+K { focus-workspace-up; }
+    Mod+J { focus-workspace-down; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-workspace-up; }
+    Mod+Down { focus-workspace-down; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    // Move windows.
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+J { move-window-down; }
+
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+Shift+0 { move-window-to-workspace 10; }
+
+    // Workspace navigation / empty workspace / previous workspace
+    Mod+Shift+H { focus-column-left; }
+    Mod+Shift+L { focus-column-right; }
+    Mod+Shift+K { focus-workspace-up; }
+    Mod+Shift+J { focus-workspace-down; }
+
+    // Monitor focus
+    Mod+Ctrl+Shift+H { focus-monitor-left; }
+    Mod+Ctrl+Shift+L { focus-monitor-right; }
+    Mod+Ctrl+Shift+MouseLeft { focus-monitor-left; }
+    Mod+Ctrl+Shift+MouseRight { focus-monitor-right; }
+}

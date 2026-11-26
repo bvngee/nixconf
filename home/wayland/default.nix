@@ -1,41 +1,60 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   imports = [
+    # Hyprland's HM config is a bit beafy (ugh) so it's separate
     ./hyprland.nix
-    ./hyprlock.nix
-    ./swayidle.nix
-    ./swaylock.nix
-    ./sway.nix
-    ./awww.nix
   ];
 
-  home.packages = with pkgs; [
-    grim
-    slurp
-    wayshot
-    wl-clipboard
-    wlr-randr
-    wf-recorder
-    wev
-    libnotify
-    playerctl
-    satty
-    hyprpicker
-    wlsunset
-    woomer
-    app2unit # standalone compositors should try to always use this to launch apps
-    fuzzel
+  # Sway
+  # With a litle manual effort in the config, there's no need for HM module management!
+  # wayland.windowManager.sway = {
+  #   enable = true;
+  #   # Only use the NixOS module's sway package to avoid duplication.
+  #   # Note: this breaks config auto-reloading
+  #   package = null;
+  #
+  #   systemd.enable = true;
+  #   systemd.xdgAutostart = true;
+  #   systemd.variables = [ "--all" ];
+  #   systemd.dbusImplementation = "broker";
+  # };
 
-    # Preferred PolKit agent
-    # (note that since these binaries are in /libexec we 
-    # have to move them to /bin so they get added to PATH)
-    (pkgs.runCommand "mate-polkit-bin" {} ''
-      mkdir -p $out/bin
-      for bin in ${mate-polkit}/libexec/*; do 
-        ln -s "$bin" $out/bin/$(basename "$bin")
-      done
-    '')
-    
-    # pantheon.pantheon-agent-polkit
-    # kdePackages.polkit-kde-agent
-  ];
+  # Niri
+  # No need for HM module management at all! (option doesn't exist yet)
+  # wayland.windowManager.niri = {
+  #   enable = false;
+  # };
+
+  # screen idle
+  services.swayidle =
+    let
+      swaylockCommand = "${pkgs.swaylock}/bin/swaylock -f -i ${config.host.wallpaper}";
+    in
+    {
+      enable = true;
+      extraArgs = [ "-d" ];
+      events = {
+        # triggered by systemctl suspend:
+        "before-sleep" = "${pkgs.systemd}/bin/loginctl lock-session";
+        # triggered by loginctl lock-session:
+        "lock" = swaylockCommand;
+      };
+      timeouts = [
+        { timeout = 297; command = ''${pkgs.libnotify}/bin/notify-send "Sleeping system in 3 seconds..."''; }
+        { timeout = 298; command = ''${pkgs.libnotify}/bin/notify-send "Sleeping system in 2 seconds..."''; } # shits not working bruh
+        { timeout = 299; command = ''${pkgs.libnotify}/bin/notify-send "Sleeping system in 1 second... "''; }
+        { timeout = 300; command = ''${pkgs.playerctl}/bin/playerctl pause & ${swaylockCommand}''; }
+
+        { timeout = 600; command = "${pkgs.systemd}/bin/systemctl suspend"; } # triggers before-sleep event
+      ];
+    };
+
+  xdg.configFile."swaylock/config".text = ''
+    ignore-empty-password
+    show-failed-attempts
+    indicator-idle-visible
+    indicator-caps-lock
+    font="Inter"
+    font-size=16
+  '';
+
 }

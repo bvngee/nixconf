@@ -34,11 +34,13 @@ in
     "i3/config".source = mkLink "i3/config";
     "clangd/config.yaml".source = mkLink "clangd/config.yaml";
     "fuzzel/fuzzel.ini".source = mkLink "fuzzel.ini";
+    "niri/config.kdl".source = mkLink "niri/config.kdl";
+    "sway/config".source = mkLink "sway/config";
   };
 
   home.file = {
     ".local/bin/screenshot".source = mkLink "bin/screenshot";
     ".local/bin/screenshotFull".source = mkLink "bin/screenshotFull";
-    ".local/bin/toggle_focus_mode_hyprland".source = mkLink "bin/toggle_focus_mode_hyprland";
+    ".local/bin/workspace_sway".source = mkLink "bin/workspace_sway";
   };
 }

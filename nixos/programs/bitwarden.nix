@@ -11,4 +11,8 @@
     pkgsUnstable.bitwarden-cli
   ];
 
+  programs.firefox.nativeMessagingHosts.packages = [
+    pkgsUnstable.bitwarden-desktop
+  ];
+
 }

@@ -1,11 +1,11 @@
-{ pkgs, pkgsUnstable, config, ... }: {
+{ pkgs, inputs, config, ... }: {
 
   # Hyprland's HM module handles plugins and config generation.
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "hyprlang";
     plugins = [
-      (pkgsUnstable.hyprlandPlugins.hyprsplit.overrideAttrs {
+      (inputs.nixpkgs-hyprland.legacyPackages.${pkgs.stdenv.hostPlatform.system}.hyprlandPlugins.hyprsplit.overrideAttrs {
         src = pkgs.fetchFromGitHub {
           owner = "cryeprecision";
           repo = "hyprsplit";

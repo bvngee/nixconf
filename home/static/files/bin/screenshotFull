@@ -1,4 +1,8 @@
-OUTPUT=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true)' | jq -r '.name')
+#!/bin/sh
+
+# OUTPUT=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true)' | jq -r '.name')
+OUTPUT=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+
 pidof slurp || grim -o "$OUTPUT" - | satty \
   --filename - \
   --fullscreen \

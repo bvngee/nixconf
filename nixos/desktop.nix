@@ -55,7 +55,7 @@
     let
       servicesToAddFprintdPasswdRule =
         if config.services.fprintd.enable
-        then [ "sudo" "polkit-1" "swaylock" "hyprlock" ]
+        then [ "sudo" "polkit-1" "swaylock" ]
         else [ ];
     in
     {

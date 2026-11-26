@@ -40,6 +40,8 @@
     # aic8800 USB kernel driver, for AX900 Wi-Fi USB Adapter (thanks Luca)
     nixpkgs-aic8800.url = "github:Cryolitia-Forks/nixpkgs/aic8800";
 
+    nixpkgs-hyprland.url = "github:nixos/nixpkgs/fe6deff5fad4a42d0e08d2bab3f2";
+
     # nix-index, but with a prebuilt database (and convenient hm/nixos modules)
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
