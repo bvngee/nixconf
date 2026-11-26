@@ -9,5 +9,8 @@
 
   boot.kernelParams = [ "psmouse.synaptics_intertouch=0" ];
 
+  # To enroll: `fprintd-enroll`
+  services.fprintd.enable = true;
+
   system.stateVersion = "26.05";
 }
