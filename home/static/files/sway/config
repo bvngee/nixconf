@@ -1,6 +1,13 @@
-exec "systemctl --user import-environment --all; systemctl --user reset-failed; systemctl --user start sway-session.target"
+# Note that DISPLAY is only used by XWayland clients.
+# Source: https://github.com/swaywm/sway/wiki#systemd-and-dbus-activation-environments
+# Both of these commands are required, and tbh I'm not sure why. I thought that
+# dbus-broker would source it's environment from the systemd user environment,
+# set by the second command. But it turns out that the first command is also
+# needed for the dbus environment to be right.
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE
+exec "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE; systemctl --user reset-failed; systemctl --user start sway-session.target"
 # This version should work again after sway >0.6.1:
-# exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
+#exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 exec swaymsg -mt subscribe '[]' || true && systemctl --user stop sway-session.target
 
 
@@ -18,7 +25,7 @@ exec swaysome init 1
 output "Dell Inc. DELL U2520D 27K8923" mode 2560x1440 pos 1920 1350 scale 1
 output "Dell Inc. DELL U2520D 8SH8923" mode 2560x1440 pos 4480 950 scale 1 transform 270
 # Precision internal display
-output "AU Optronics 0x4F9B" position 635 1710 scale 1.333
+output "AU Optronics 0x4F9B Unknown" position 635 1710 scale 1.333
 # Latitude internal display
 #output "LG Display 0x0665" disable
 # Zerothink internal display
@@ -28,7 +35,7 @@ output "AU Optronics 0x4F9B" position 635 1710 scale 1.333
 output * adaptive_sync on
 
 # Swaybg background
-output * background ~/Pictures/alena-aenami-budapest.jpg fit
+output * background ~/Pictures/alena-aenami-budapest.jpg fill
 
 
 input type:keyboard {
@@ -42,8 +49,10 @@ input type:keyboard {
 
 input type:touchpad {
     dwt disabled
-    click_method button_areas
-    tap disabled
+    # TODO: can't resize properly now with this
+    click_method clickfinger
+    tap enabled
+    tap_button_map lrm
     drag disabled
     pointer_accel 0.2
 }

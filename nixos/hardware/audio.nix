@@ -17,6 +17,15 @@
       };
     };
 
+    extraConfig.pipewire = {
+      "99-silent-bell.conf" = {
+        "context.properties" = {
+          "module.x11.bell" = false;
+        };
+      };
+    };
+
+
     # TODO: I want software EQs but this is way too annoying to change. What GUI
     # to use?
     extraConfig.pipewire = {

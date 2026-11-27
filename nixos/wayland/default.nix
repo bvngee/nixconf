@@ -64,6 +64,17 @@
     };
 
     # Note: sway.enable does this already. Kept for explicitness sake
+    wlr.enable = true;
+    wlr.settings = {
+      screencast = {
+        # output_name = "HDMI-A-1";
+        # max_fps = 30;
+        # exec_before = "disable_notifications.sh";
+        # exec_after = "enable_notifications.sh";
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
+      };
+    };
     config.sway = {
       default = [ "gtk" ];
       "org.freedesktop.impl.portal.ScreenCast" = "wlr";
@@ -72,6 +83,10 @@
       # despite sway/the wlr portal not having an implementation,
       # stopping firefox from using wayland idle-inhibit
       "org.freedesktop.impl.portal.Inhibit" = "none";
+
+      # Hyprland ships a deprecated UseIn thing that makes it spawn if nobody
+      # else claims to implement this.
+      "org.freedesktop.impl.portal.GlobalShortcuts" = "none";
     };
   };
 
