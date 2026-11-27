@@ -1,9 +1,8 @@
-{ config, lib, modulesPath, ... }:
+{ config, lib, pkgs, modulesPath, ... }:
 
 {
   imports =
-    [ #(modulesPath + "/hardware/cpu/intel-npu.nix") # TODO: UNCOMMENT
-      (modulesPath + "/installer/scan/not-detected.nix")
+    [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod" ];
@@ -12,21 +11,21 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/40c4d28d-156b-446b-859e-b365ad44adbf";
+    { device = "/dev/disk/by-uuid/9cab6f13-c2f8-4088-a675-8f1b9fd10f4a";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/F881-25E0";
       fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
+      options = [ "fmask=0022" "dmask=0022" ];
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/0f66f20f-58ed-4794-bb04-ebc0f0d5826b"; }
+    [ { device = "/dev/disk/by-uuid/e7cd7df7-8faf-4bc0-9792-ea448f95188b"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  # hardware.cpu.intel.npu.enable = true; # TODO: UNCOMMENT
+  hardware.cpu.intel.npu.enable = true;
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
