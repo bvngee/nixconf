@@ -4,8 +4,12 @@
 # dbus-broker would source it's environment from the systemd user environment,
 # set by the second command. But it turns out that the first command is also
 # needed for the dbus environment to be right.
+
+# TODO: I think this fucking broke polkit finding the QT theme (bro)
 exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE
 exec "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE; systemctl --user reset-failed; systemctl --user start sway-session.target"
+#exec dbus-update-activation-environment --systemd --all
+#exec "systemctl --user import-environment --all; systemctl --user reset-failed; systemctl --user start sway-session.target"
 # This version should work again after sway >0.6.1:
 #exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 exec swaymsg -mt subscribe '[]' || true && systemctl --user stop sway-session.target
@@ -23,9 +27,9 @@ exec swaysome init 1
 
 # Monitors at my desk in Santa Cruz
 output "Dell Inc. DELL U2520D 27K8923" mode 2560x1440 pos 1920 1350 scale 1
-output "Dell Inc. DELL U2520D 8SH8923" mode 2560x1440 pos 4480 950 scale 1 transform 270
+output "Dell Inc. DELL U2520D 8SH8923" mode 2560x1440 pos 4480 950 scale 1 transform 90
 # Precision internal display
-output "AU Optronics 0x4F9B Unknown" position 635 1710 scale 1.333
+output "AU Optronics 0x4F9B Unknown" position 0 2109 scale 1.333
 # Latitude internal display
 #output "LG Display 0x0665" disable
 # Zerothink internal display
@@ -62,6 +66,7 @@ input type:pointer {
 }
 
 focus_follows_mouse yes
+# for_window [app_id=".*" urgent="latest"] focus # https://github.com/swaywm/sway/issues/7912
 focus_on_window_activation focus
 mouse_warping none
 
@@ -71,6 +76,10 @@ input "dll07b0:01-044e:120b" {
 }
 input "ven_0488:00-0488:1063-touchpad" {
     dwt enabled
+}
+
+input "1133:16507:Logitech_MX_Vertical" {
+    pointer_accel -0.5
 }
 
 
@@ -85,43 +94,45 @@ gaps top -5
 default_orientation auto
 workspace_layout default
 
-default_border none
+default_border pixel 1
 hide_edge_borders none
 
-blur enable
-blur_xray disable
-blur_passes 3
-blur_radius 4
-blur_brightness 1
-blur_noise 0.01
-blur_contrast 1
+# blur enable
+# blur_xray disable
+# blur_passes 3
+# blur_radius 4
+# blur_brightness 1
+# blur_noise 0.01
+# blur_contrast 1
 
-shadows enable
-shadows_on_csd enable
-shadow_blur_radius 20
-shadow_offset 0 2
-shadow_color #00000030
+# shadows enable
+# shadows_on_csd enable
+# shadow_blur_radius 20
+# shadow_offset 0 2
+# shadow_color #00000030
 
-corner_radius 0
-animation_duration_ms 80
+# corner_radius 0
+# animation_duration_ms 80
 
-client.focused          #00000000 #00000000 #ffffff #00000000 #00000000
-client.focused_inactive #00000000 #00000000 #aaaaaa #00000000 #00000000
-client.unfocused        #00000000 #00000000 #888888 #00000000 #00000000
-client.urgent           #ea6962   #ea6962   #ffffff #ea6962   #ea6962
+# These are sway defaults:
+# class                 border  backgr. text    indicator child_border
+client.focused          #4c7899 #285577 #ffffff #2e9ef4   #285577
+client.focused_inactive #333333 #5f676a #ffffff #484e50   #5f676a
+client.unfocused        #333333 #222222 #888888 #292d2e   #222222
+client.urgent           #2f343a #900000 #ffffff #900000   #900000
 
 
 # Blur some layers (wlr-layer-shell)
-layer_effects "notifications" {
-    blur enable;
-    blur_ignore_transparent enable;
-    shadows enable;
-}
-layer_effects "ironbar" {
-    blur disable;
-    # blur_ignore_transparent disable;
-    shadows disable;
-}
+# layer_effects "notifications" {
+#     blur enable;
+#     blur_ignore_transparent enable;
+#     shadows enable;
+# }
+# layer_effects "ironbar" {
+#     blur disable;
+#     # blur_ignore_transparent disable;
+#     shadows disable;
+# }
 
 # Floating and centered dialogs
 for_window [app_id="^xdg-desktop-portal.*"] floating enable
@@ -139,6 +150,8 @@ for_window [app_id="^thunar$"] floating enable, resize set 1100 700, move positi
 for_window [app_id="^org\.kde\.dolphin$"] floating enable, resize set 1100 700, move position center
 for_window [title="^Extension: \(Bitwarden - Free Password Manager\)"] floating enable
 for_window [title="^Ghostty Floating$"] floating enable, resize set 1000 600, move position center
+for_window [class="^zoom$" title="^annotate_toolbar$"] floating enable
+for_window [class="^zoom$" title="^Zoom Workplace$"] floating enable
 
 for_window [app_id="^(mpv|.+exe)$"] inhibit_idle focus
 for_window [app_id="^firefox$" title=".*YouTube.*"] inhibit_idle focus
@@ -169,7 +182,7 @@ bindsym --locked Mod1+F7 exec playerctl play-pause
 ### Window actions
 bindsym Super+d kill
 bindsym Super+v floating toggle
-bindsym Super+Shift+p sticky toggle
+bindsym Super+p sticky toggle
 bindsym Super+x layout toggle split
 bindsym Super+f fullscreen toggle
 bindsym Super+Ctrl+Alt+Backspace exit
