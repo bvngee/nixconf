@@ -1,4 +1,4 @@
-{ fetchurl, stdenv, kernel, kmod, ... }:
+{ lib, fetchurl, stdenv, kernel, kmod, ... }:
 let
   version = "2.0.520-REL";
 in
@@ -10,6 +10,10 @@ stdenv.mkDerivation {
     url = "https://hmsnetworks.blob.core.windows.net/nlw/docs/default-source/products/ixxat/monitored/pc-interface-cards/socketcan-linux.gz?sfvrsn=3eb48d7_91&download=true";
     hash = "sha256-3TTftOHJiGk8K2eZxGe6dol1jJdX+o6OSJD6dxW4GLY=";
   };
+
+  patches = lib.optionals (lib.versionAtLeast kernel.version "6.17") [
+    (fetchurl "https://aur.archlinux.org/cgit/aur.git/tree/0001-ixxat_usb-Fix-for-new-can_priv-naming.patch?h=ixxat-socketcan-dkms")
+  ];
 
   unpackPhase = ''
     runHook preUnpack
