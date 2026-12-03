@@ -1,4 +1,4 @@
-{ lib, config, pkgs, pkgsUnstable, inputs, ... }: {
+{ lib, config, pkgs, inputs, ... }: {
   imports = [
     ./environment.nix
   ];
@@ -18,7 +18,7 @@
   programs.sway = {
     enable = true;
     xwayland.enable = true;
-    package = pkgsUnstable.swayfx;
+    package = pkgs.sway;
 
     extraOptions = lib.mkIf (config.host.isNvidia) [
       "--unsupported-gpu"
