@@ -96,6 +96,8 @@
     grim
     slurp
     wl-clipboard
+    wtype
+    ydotool
     wlr-randr
     wf-recorder
     wev

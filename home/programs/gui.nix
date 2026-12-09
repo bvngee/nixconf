@@ -46,6 +46,8 @@
 
     # Davinci Resolve only lets you use your Studio key on a select # of machines
     (if config.host.hostname == "pc" then davinci-resolve-studio else davinci-resolve)
+
+    pkgsUnstable.handy
   ];
 
   services = { };

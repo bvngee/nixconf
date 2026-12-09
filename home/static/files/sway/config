@@ -179,6 +179,8 @@ bindsym --locked Mod1+F5 exec playerctl previous
 bindsym --locked Mod1+F6 exec playerctl next
 bindsym --locked Mod1+F7 exec playerctl play-pause
 
+bindsym Super+grave exec handy --toggle-transcription
+
 ### Window actions
 bindsym Super+d kill
 bindsym Super+v floating toggle
