@@ -7,6 +7,7 @@
     nix-prefetch-github # for fetchFromGitHub
     nix-prefetch-docker # for dockerTools.pullImage
     nix-output-monitor # nom
+    patchelf
     file
     btop
     htop
