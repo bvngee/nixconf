@@ -14,6 +14,17 @@ exec "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOC
 #exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 exec swaymsg -mt subscribe '[]' || true && systemctl --user stop sway-session.target
 
+# app2unit session slices (man systemd.special):
+# - app.slice (-s a): interactively launched applications like web browsers and
+#   text editors as well as non-critical services.
+# - session.slice (-s s): essential services and applications required for the
+#   session. These are services that either cannot be restarted easily or where
+#   latency issues may affect the interactivity of the system and applications.
+#   This includes the display server, screen readers and other services such as
+#   DBus or XDG portals.
+# - background.slice (-s b): services running low-priority background tasks.
+#   Examples include non-interactive tasks like file indexing or backup
+#   operations where latency is not important
 
 exec app2unit -t service -s a -- dunst
 exec app2unit -t service -s a -- ironbar

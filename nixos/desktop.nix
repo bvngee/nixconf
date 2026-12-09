@@ -110,6 +110,13 @@
 
   # Necessary to set GTK related settings (eg. to set themes)
   programs.dconf.enable = true;
+  # Extend XDG_DATA_DIRS with common GSettings schemas used for gnome-like
+  # desktop settings such as gtk-theme. Used by apps that interface with
+  # gsettings instead of the underlying dconf database.
+  # https://www.reddit.com/r/NixOS/comments/1p9b1ek/how_to_use_gsettings_no_schemas_installed/
+  environment.sessionVariables.XDG_DATA_DIRS = [
+    "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+  ];
 
   # Dbus service for accessing info about user accounts
   services.accounts-daemon.enable = true;
