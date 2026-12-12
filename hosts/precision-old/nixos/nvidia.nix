@@ -12,8 +12,8 @@
       offload.enable = true;
       offload.enableOffloadCmd = true;
     };
-    # nvidia drivers with explicit sync support (as of 555)!
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # This GPU was dropped from >580
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
   boot.blacklistedKernelModules = [ "nouveau" ];
   #environment.variables.VDPAU_DRIVER = "nvidia";
