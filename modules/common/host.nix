@@ -21,9 +21,13 @@
       example = "/home/user/dev/nixconf";
       type = lib.types.str;
     };
+
     isMobile = lib.mkOption {
       description = "Whether or not the profile's associated machine is a laptop (mobile) or desktop (stationary)";
-      default = false;
+      type = lib.types.bool;
+    };
+    isGraphical = lib.mkOption {
+      description = "Whether or not the profile's associated machine should have a graphical interface (wayland/x11) or be headless";
       type = lib.types.bool;
     };
     isNvidia = lib.mkOption {

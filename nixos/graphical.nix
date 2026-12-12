@@ -1,36 +1,5 @@
 { config, lib, pkgs, ... }: {
-  # Common configurations shared between all desktop-nixos variations.
-
-  # We use the tzupdate service for automatic imperative timezone setting based
-  # on geolocation. Sets `time.timeZone to null`
-  services.tzupdate.enable = true;
-  services.tzupdate.timer.enable = true;
-  services.tzupdate.timer.interval = "hourly";
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  console = {
-    packages = with pkgs; [ terminus_font ];
-    earlySetup = true;
-    #font = "Lat2-Terminus16";
-    font = "${pkgs.terminus_font}/share/consolefonts/ter-v24n.psf.gz";
-    keyMap = "us";
-  };
-
-  # Enable all documentation (incl. developer-specific stuff)
-  documentation = {
-    enable = true;
-    man.enable = true;
-    man.cache.enable = false;
-    info.enable = true;
-    doc.enable = true;
-    dev.enable = true;
-  };
-
-  environment.systemPackages = with pkgs; [
-    man-pages # Linux development man pages
-    git # Useful when debugging
-  ];
+  # Miscellanous configurations shared between all graphical nixos variations.
 
   # So I can use flatpaks if I ever (rarely) need to
   services.flatpak.enable = true;
@@ -41,9 +10,6 @@
   programs.appimage.binfmt = true;
 
   fonts.enableDefaultPackages = true;
-
-  # Dbus implementation that's supposed to bring higher perf and compatibility
-  services.dbus.implementation = "broker";
 
   # Used for apps that depend on a dbus secret-service provider
   services.gnome.gnome-keyring.enable = true; # prefer this over Kwallet
@@ -104,10 +70,6 @@
       })
       servicesToAddFprintdPasswdRule));
 
-  # (polkitd is enabled from somewhere else already, but I'll keep this anyways)
-  # Manage unpriviledged processes' access to priviledged processes
-  security.polkit.enable = true;
-
   # Necessary to set GTK related settings (eg. to set themes)
   programs.dconf.enable = true;
   # Extend XDG_DATA_DIRS with common GSettings schemas used for gnome-like
@@ -121,22 +83,7 @@
   # Dbus service for accessing info about user accounts
   services.accounts-daemon.enable = true;
 
-  # Hands out realtime scheduling priority to user processes on demand
-  security.rtkit.enable = true;
-
   # Dbus service that allows applications to query and manipulate storage devices
   services.udisks2.enable = true;
   services.udisks2.mountOnMedia = true; # mounts drives at /media/ instead of /run/media/$user
-
-  # A system profiler app (not even sure if I'll use this but it looks neat)
-  services.sysprof.enable = true;
-
-  # Modify how laptop lidSwitch/powerKey is handled
-  services.logind.settings.Login = lib.mkIf (config.host.isMobile) {
-    HandleLidSwitch = "suspend";
-    HandleLidSwitchDocked = "ignore";
-    HandleLidSwitchExternalPower = "suspend";
-    HandlePowerKey = "suspend";
-    HandlePowerKeyLongPress = "poweroff";
-  };
 }

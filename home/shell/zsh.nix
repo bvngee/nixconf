@@ -49,6 +49,9 @@
             # for some reason it seems like this is the only keybind that gets
             # overriden by ZVM. /shrug
             bindkey -M viins '^R' fzf-history-widget
+
+            # shift-tab in zsh completion menu
+            bindkey '^[[Z' reverse-menu-complete
           }
 
           # if ZSH_PROFILE is set, do profiling

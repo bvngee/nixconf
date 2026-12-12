@@ -5,14 +5,14 @@
     virtiofsd
     # requires compiling from source (it's just an alias for an override on libguestfs)
     libguestfs-with-appliance
-
-    # nice wine/proton wrapper using gtk4 (alternative is lutris)
-    bottles
   ];
+
+  programs.virt-manager.enable = true;
 
   virtualisation = {
     libvirtd.enable = true;
+    libvirtd.onBoot = "ignore";
   };
 
-  users.users.${config.host.mainUser}.extraGroups = [ "docker" "libvirtd" ];
+  users.users.${config.host.mainUser}.extraGroups = [ "libvirtd" ];
 }

@@ -24,7 +24,7 @@
   # Agent (i.e. network manager should use nm-applet to ask for passwords).
   # This is only useable thanks to the disabled notifications via dconf settings
   # in home/dconf.nix.
-  programs.nm-applet = {
+  programs.nm-applet = lib.mkIf (config.host.isGraphical) {
     enable = true;
     indicator = true;
   };

@@ -1,18 +1,22 @@
-{ config, pkgs, ... }: {
+{ lib, config, pkgs, ... }: {
 
   # General power-related features (suspent-to-ram, general powersaving)
-  powerManagement.enable = true;
-  # Let userspace governor daemons decide the governor rather than forcing one
+  # Is isGraphical correct here?
+  powerManagement.enable = config.host.isGraphical;
+  # Let userspace governor daemons decide the governor, or let the kernel decide
+  # if no userspace daemons are controlling it. We could alternatively force
+  # "performance" for !isGraphical.
   powerManagement.cpuFreqGovernor = null;
 
   # DBus service that provides power management support for applications
-  services.upower.enable = true;
+  services.upower.enable = config.host.isGraphical;
 
   # Linux power management interface, specifically used for hardware integrations
-  services.acpid.enable = true;
+  services.acpid.enable = config.host.isGraphical;
 
   services.tuned = {
-    enable = true;
+    enable = config.host.isGraphical;
+
     ppdSettings = {
       main.default = "balanced";
       main.battery_detection = true;
@@ -32,37 +36,39 @@
   };
 
   # UNUSED: Prefer TuneD over auto-cpufreq or power-profiles-daemon
-  services.auto-cpufreq = {
-    enable = false;
-    settings = {
-      battery = {
-        governor = "powersave";
-        turbo = "auto";
-      };
-      charger = {
-        governor = "performance";
-        turbo = "auto";
-      };
-    };
-  };
+  # services.auto-cpufreq = {
+  #   enable = false;
+  #   settings = {
+  #     battery = {
+  #       governor = "powersave";
+  #       turbo = "auto";
+  #     };
+  #     charger = {
+  #       governor = "performance";
+  #       turbo = "auto";
+  #     };
+  #   };
+  # };
 
   # UNUSED: Prefer TuneD over auto-cpufreq or power-profiles-daemon
   # Provides a DBus interface for users to be able to switch between power saving modes
-  services.power-profiles-daemon.enable = false;
+  # services.power-profiles-daemon.enable = false;
 
   # UNUSED: Prefer TuneD
   # services.tlp = lib.mkIf (isMobile) { # prefer auto-cpufreq
-  #   enable = true;
+  #   enable = false;
   #   setings = {
   #     DEVICES_TO_DISABLE_ON_STARTUP = "bluetooth";
   #   };
   # };
 
-  # Temperature management daemon for intel CPUs. Throttles CPU freq if temps get too high
-  services.thermald.enable = config.host.isMobile;
+  # Temperature management daemon for intel CPUs. Throttles CPU freq if temps
+  # get too high.
+  # Note that non-Intel platforms are automatically excluded, so we just use true
+  services.thermald.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    powertop
+  environment.systemPackages = lib.optionals (config.host.isGraphical) [
+    pkgs.powertop
   ];
 
   # Replaced by services.poweralertd in HM

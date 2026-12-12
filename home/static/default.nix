@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 let
   mkLink = relPath:
     config.lib.file.mkOutOfStoreSymlink "${config.host.flakeRoot}/home/static/files/${relPath}";
@@ -26,19 +26,23 @@ in
   ];
 
   xdg.configFile = {
-    "ironbar".source = mkLink "ironbar";
-    "joshuto".source = mkLink "joshuto";
-    "hypr/hyprland-static.conf".source = mkLink "hypr/hyprland-static.conf";
     "starship.toml".source = mkLink "starship.toml";
     "btop/btop.conf".source = mkLink "btop/btop.conf";
-    "i3/config".source = mkLink "i3/config";
     "clangd/config.yaml".source = mkLink "clangd/config.yaml";
-    "fuzzel/fuzzel.ini".source = mkLink "fuzzel.ini";
-    "niri/config.kdl".source = mkLink "niri/config.kdl";
-    "sway/config".source = mkLink "sway/config";
-  };
+  } // (
+    if config.host.isGraphical
+    then {
+      "ironbar".source = mkLink "ironbar";
+      "hypr/hyprland-static.conf".source = mkLink "hypr/hyprland-static.conf";
+      "i3/config".source = mkLink "i3/config";
+      "fuzzel/fuzzel.ini".source = mkLink "fuzzel.ini";
+      "niri/config.kdl".source = mkLink "niri/config.kdl";
+      "sway/config".source = mkLink "sway/config";
+    }
+    else null
+  );
 
-  home.file = {
+  home.file = lib.mkIf (config.host.isGraphical) {
     ".local/bin/screenshot".source = mkLink "bin/screenshot";
     ".local/bin/screenshotFull".source = mkLink "bin/screenshotFull";
     ".local/bin/workspace_sway".source = mkLink "bin/workspace_sway";

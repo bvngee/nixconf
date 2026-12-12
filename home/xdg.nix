@@ -1,8 +1,9 @@
-{ config, ... }: {
+{ config, lib, ... }: {
   xdg.enable = true;
 
   xdg.mimeApps = rec {
-    enable = true;
+    enable = config.host.isGraphical;
+
     associations.added = defaultApplications;
     defaultApplications =
       let
@@ -26,7 +27,7 @@
         "application/json" = browser;
 
         #"application/x-xz-compressed-tar" = ["org.kde.ark.desktop"];
-        "application/x-xz-compressed-tar" = [ "org.kde.ark.desktop" ];
+        "application/x-xz-compressed-tar" = [ "org.gnome.FileRoller" ];
 
         "audio/*" = [ "mpv.desktop" ];
         "video/*" = [ "mpv.desktop" ];
@@ -43,20 +44,21 @@
     enable = true;
     createDirectories = true;
     setSessionVariables = true;
-    extraConfig = {
+    extraConfig = lib.mkIf (config.host.isGraphical) {
       SCREENSHOTS = "${config.xdg.userDirs.pictures}/Screenshots";
     };
   };
 
   xdg.autostart = {
-    enable = true;
+    enable = config.host.isGraphical;
     # Prevent random apps from writing xdg autostart files. This way only HM
-    # moduels can add autostart entries
+    # modules can add autostart entries
     readOnly = true;
   };
 
   xdg.terminal-exec = {
-    enable = true;
+    enable = config.host.isGraphical;
+
     settings = {
       default = [ "com.mitchellh.ghostty.desktop" ];
     };

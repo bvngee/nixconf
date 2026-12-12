@@ -8,48 +8,50 @@ let
     specialArgs = { inherit self inputs; };
   };
 
-  commonGraphicalNixosModules = [
+  commonNixosModules = [
+    ../nixos/common.nix
+
     ../nixos/nix.nix
     ../nixos/nix-ld.nix
     ../nixos/envfs.nix
     ../nixos/users.nix
-    ../nixos/greetd.nix
-    ../nixos/desktop.nix
-
-    ../nixos/wayland
-    ../nixos/x11
 
     ../nixos/hardware/firmware.nix
-    ../nixos/hardware/printing.nix
-    ../nixos/hardware/backlight.nix
-    ../nixos/hardware/graphics.nix
-    ../nixos/hardware/nvidia-common.nix
-    ../nixos/hardware/usb.nix
     ../nixos/hardware/power.nix
-    ../nixos/hardware/audio.nix
     ../nixos/hardware/network.nix
-    ../nixos/hardware/aic8800.nix
-    ../nixos/hardware/bluetooth.nix
-    ../nixos/hardware/libinput.nix
     ../nixos/hardware/filesystems.nix
-    ../nixos/hardware/qmk.nix
-    ../nixos/hardware/zmk.nix
-    ../nixos/hardware/can.nix
     ../nixos/hardware/containerization.nix
 
     ../nixos/boot/systemd-boot.nix
     ../nixos/boot/kernel.nix
     ../nixos/boot/binfmt.nix
 
-    ../nixos/programs/thunar.nix
     ../nixos/programs/xremap.nix
-    ../nixos/programs/wireshark.nix
-    ../nixos/programs/zsh.nix
-    ../nixos/programs/kdeconnect.nix
     ../nixos/programs/ssh.nix
-    ../nixos/programs/bitwarden.nix
     ../nixos/programs/tailscale.nix
-    ../nixos/programs/slack.nix
+    ../nixos/programs/zsh.nix
+  ];
+  graphicalNixosModules = [
+    ../nixos/graphical.nix
+
+    ../nixos/greetd.nix
+    ../nixos/wayland
+    ../nixos/x11
+
+    ../nixos/programs/gui.nix
+
+    ../nixos/hardware/printing.nix
+    ../nixos/hardware/backlight.nix
+    ../nixos/hardware/graphics.nix
+    ../nixos/hardware/nvidia-common.nix
+    ../nixos/hardware/usb.nix
+    ../nixos/hardware/audio.nix
+    ../nixos/hardware/aic8800.nix
+    ../nixos/hardware/bluetooth.nix
+    ../nixos/hardware/libinput.nix
+    ../nixos/hardware/qmk.nix
+    ../nixos/hardware/zmk.nix
+    ../nixos/hardware/can.nix
   ];
 in
 {
@@ -64,7 +66,7 @@ in
       ../nixos/hardware/openrgb.nix
       ../nixos/hardware/ssd.nix
       ../nixos/hardware/vms.nix
-    ] ++ commonGraphicalNixosModules;
+    ] ++ commonNixosModules ++ graphicalNixosModules;
   };
   "latitude" = mkNixosSystem {
     imports = [
@@ -73,7 +75,7 @@ in
 
       ../nixos/kde.nix
       ../nixos/hardware/ssd.nix
-    ] ++ commonGraphicalNixosModules;
+    ] ++ commonNixosModules ++ graphicalNixosModules;
   };
   "precision" = mkNixosSystem {
     imports = [
@@ -85,7 +87,7 @@ in
       ../nixos/kde.nix
       ../nixos/hardware/vms.nix
       ../nixos/hardware/ssd.nix
-    ] ++ commonGraphicalNixosModules;
+    ] ++ commonNixosModules ++ graphicalNixosModules;
   };
   "precision-old" = mkNixosSystem {
     imports = [
@@ -97,7 +99,7 @@ in
       ../nixos/kde.nix
       ../nixos/hardware/vms.nix
       ../nixos/hardware/ssd.nix
-    ] ++ commonGraphicalNixosModules;
+    ] ++ commonNixosModules;
   };
   "zerothink" = mkNixosSystem {
     imports = [
@@ -107,6 +109,6 @@ in
       ../nixos/kde.nix
       ../nixos/hardware/vms.nix
       ../nixos/hardware/ssd.nix
-    ] ++ commonGraphicalNixosModules;
+    ] ++ commonNixosModules ++ graphicalNixosModules;
   };
 }

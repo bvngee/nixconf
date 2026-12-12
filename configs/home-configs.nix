@@ -18,11 +18,21 @@ let
       extraSpecialArgs = { inherit self inputs; };
     };
 
-  commonGraphicalHMModules = [
+  commonHMModules = [
     ../home/home.nix
     ../home/xdg.nix
     ../home/git.nix
-    ../home/kdeconnect.nix
+
+    ../home/programs/cli.nix
+    ../home/programs/coding.nix
+
+    ../home/theme/base16.nix
+
+    ../home/shell
+    ../home/nvim
+    ../home/static # has graphical and headless configurations
+  ];
+  graphicalHMModules = [
     ../home/kitty.nix
     ../home/ghostty.nix
     ../home/dunst.nix
@@ -34,32 +44,11 @@ let
     ../home/theme/cursor.nix
     ../home/theme/gtk.nix
     ../home/theme/qt.nix
-    ../home/theme/base16.nix
-    ../home/theme/matugen.nix
 
-    ../home/programs/cli.nix
-    ../home/programs/coding.nix
     ../home/programs/gui.nix
+
     ../home/wayland
-    ../home/x11
-    ../home/shell
     ../home/waybar
-    ../home/nvim
-    ../home/static
-  ];
-  wslModules = [
-    ../modules # source custom modules
-
-    ../home/home.nix
-    ../home/xdg.nix
-    ../home/git.nix
-    ../home/theme/base16.nix
-
-    ../home/programs/cli.nix
-    ../home/programs/coding.nix
-    ../home/shell
-    ../home/nvim
-    ../home/static
   ];
 in
 {
@@ -67,37 +56,37 @@ in
     system = "x86_64-linux";
     imports = [
       ../hosts/pc/profile.nix
-    ] ++ commonGraphicalHMModules;
+    ] ++ commonHMModules ++ graphicalHMModules;
   };
   "jack@latitude" = mkHomeManagerConfig {
     system = "x86_64-linux";
     imports = [
       ../hosts/latitude/profile.nix
-    ] ++ commonGraphicalHMModules;
+    ] ++ commonHMModules ++ graphicalHMModules;
   };
   "jack@precision" = mkHomeManagerConfig {
     system = "x86_64-linux";
     imports = [
       ../hosts/precision/profile.nix
-    ] ++ commonGraphicalHMModules;
+    ] ++ commonHMModules ++ graphicalHMModules;
   };
   "jack@precision-old" = mkHomeManagerConfig {
     system = "x86_64-linux";
     imports = [
       ../hosts/precision-old/profile.nix
-    ] ++ commonGraphicalHMModules;
+    ] ++ commonHMModules;
   };
   "jack@zerothink" = mkHomeManagerConfig {
     system = "x86_64-linux";
     imports = [
       ../hosts/zerothink/profile.nix
-    ] ++ commonGraphicalHMModules;
+    ] ++ commonHMModules ++ graphicalHMModules;
   };
 
   "jacknystrom@wsl" = mkHomeManagerConfig {
     system = "x86_64-linux";
     imports = [
       ../hosts/wsl/profile.nix
-    ] ++ wslModules;
+    ] ++ commonHMModules;
   };
 }

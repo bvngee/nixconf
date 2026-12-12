@@ -32,6 +32,7 @@
       sublime-merge
       gnumake
       just
+      dtc
       
       # Embedded
       openocd
@@ -109,29 +110,21 @@
       typstyle
     ];
 
-  programs.zed-editor = {
-    enable = false; # Honestly annoying
-    userSettings = {
-      features.copilot = false;
-      telemetry.metrics = false;
-      vim_mode = true;
-    };
-  };
-
   # Setup JDKs
-  # TODO: Should I use makeNixLDWrapper on java (so that downloaded JARs work)??
   programs.java = {
     enable = true;
-    package = pkgs.javaPackages.compiler.temurin-bin.jdk-25; # JAVA_HOME / default java
+    package = pkgs.openjdk25; # JAVA_HOME / default java
   };
   home.sessionPath = [ "$HOME/.local/jdks" ];
   home.file = # add additional JDKs to ~/.local/jdks
     let
-      additionalJDKs = with pkgs.javaPackages.compiler; [
-        openjdk8 # opnjdk17
-        openjdk11
-        temurin-bin.jdk-21
-        temurin-bin.jdk-25
+      additionalJDKs = with pkgs; [
+        openjdk8
+        # openjdk11
+        # openjdk17
+        # openjdk21
+        openjdk25
+        # openjdk27 # TODO: 26.11
       ];
     in
     (builtins.listToAttrs (builtins.map
