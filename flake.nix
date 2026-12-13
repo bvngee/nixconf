@@ -33,9 +33,9 @@
     # Extremely temporary; pending nvim config update
     nixpkgs-neovim.url = "github:nixos/nixpkgs/cd5f33f23db0a57624a891ca74ea02e87ada2564";
 
-    # sometimes I want to update nnixpkgs-unstable without recompiling linux_xanmod and
-    # nvidia drivers. When I do feel like it, I can fast-forward this
-    nixpkgs-kernel-packages.url = "github:nixos/nixpkgs/09eb77e94fa25202af8f3e81ddc7353d9970ac1b";
+    # sometimes I want to update nixpkgs/nixpkgs-unstable without recompiling
+    # linux drivers like nvidia. When I do feel like it, I can fast-forward this
+    nixpkgs-kernel-packages.url = "github:nixos/nixpkgs/nixos-26.05";
 
     # aic8800 USB kernel driver, for AX900 Wi-Fi USB Adapter (thanks Luca)
     nixpkgs-aic8800.url = "github:Cryolitia-Forks/nixpkgs/aic8800";
