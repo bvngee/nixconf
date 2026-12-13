@@ -12,7 +12,7 @@
   services.upower.enable = config.host.isGraphical;
 
   # Linux power management interface, specifically used for hardware integrations
-  services.acpid.enable = config.host.isGraphical;
+  services.acpid.enable = true;
 
   services.tuned = {
     enable = config.host.isGraphical;
