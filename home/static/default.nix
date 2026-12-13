@@ -39,7 +39,7 @@ in
       "niri/config.kdl".source = mkLink "niri/config.kdl";
       "sway/config".source = mkLink "sway/config";
     }
-    else null
+    else { }
   );
 
   home.file = lib.mkIf (config.host.isGraphical) {
