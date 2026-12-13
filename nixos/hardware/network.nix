@@ -16,6 +16,10 @@
     # dnsovertls = "false";
   };
 
+  services.avahi.enable = true;
+  services.avahi.nssmdns4 = true;
+  services.avahi.openFirewall = true;
+
   # tbh not sure if this is useful lol. "Whether to enable resolved for stage 1 networking"
   # TODO(24.11): look into this maybe?
   # boot.initrd.services.resolved.enable = true;
