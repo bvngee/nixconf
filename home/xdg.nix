@@ -38,7 +38,7 @@
   };
 
   # Hopefully this fixes the constant override warnings?
-  xdg.configFile."mimeapps.list".force = true;
+  xdg.configFile."mimeapps.list".force = lib.mkIf (config.host.isGraphical) true;
 
   xdg.userDirs = {
     enable = true;
