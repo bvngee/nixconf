@@ -68,6 +68,7 @@
 
   home.shellAliases = {
     g = "git";
+    gf = "git fetch";
     ga = "git add";
     gaa = "git add --all";
     gc = "git commit";
@@ -92,6 +93,7 @@
     grs = "git reset";
     grsh = "git reset --hard";
     grst = "git restore";
+    grsts = "git restore --staged";
     gm = "git merge";
     gmc = "git merge --continue";
     gma = "git merge --abort";
