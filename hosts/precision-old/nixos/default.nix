@@ -28,6 +28,9 @@
     database.enable = true;
     machine-learning.enable = true;
 
+    # Bind to all interfaces
+    host = "";
+
     mediaLocation = "/mnt/formula_slug_media";
 
     # null gives access to all hardware aacceleration devices
