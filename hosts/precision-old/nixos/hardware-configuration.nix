@@ -1,4 +1,4 @@
-{ config, lib, modulesPath, ... }:
+{ pkgs, config, lib, modulesPath, ... }:
 
 {
   imports =
@@ -21,6 +21,19 @@
       # added by "mount -o umask=077" which I think is new in the install manual?
       options = [ "fmask=0077" "dmask=0077" ];
     };
+
+  # https://wiki.nixos.org/wiki/Samba#Samba_Client
+  environment.systemPackages = [ pkgs.cifs-utils ];
+  fileSystems."/mnt/formula_slug_media" = {
+    device = "//nasstation.local/formula_slug_media";
+    fsType = "cifs";
+    options =
+      let
+        automount_opts = "x-systemd.automount,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
+        creds_file = "/etc/nasstation_creds_fs";
+      in
+      [ "${automount_opts},credentials=${creds_file},uid=1000,gid=100" ];
+  };
 
   swapDevices = [ ];
 

@@ -1,5 +1,4 @@
 { lib, ... }: {
-  services.xserver.enable = true;
   services.desktopManager.plasma6.enable = true;
 
   # Kwallet get's annoying when switching between eg. KDE and Hyprland

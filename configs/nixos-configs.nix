@@ -94,10 +94,6 @@ in
       ../hosts/precision-old/profile.nix
       ../hosts/precision-old/nixos
 
-      ../nixos/programs/gaming.nix
-
-      ../nixos/kde.nix
-      ../nixos/hardware/vms.nix
       ../nixos/hardware/ssd.nix
     ] ++ commonNixosModules;
   };
