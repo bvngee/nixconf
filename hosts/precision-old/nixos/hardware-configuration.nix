@@ -32,7 +32,8 @@
         automount_opts = "x-systemd.automount,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
         creds_file = "/etc/nasstation_creds_fs";
       in
-      [ "${automount_opts},credentials=${creds_file},uid=1000,gid=100" ];
+      # We'll add ourselves to immich group so we can access too
+      [ "${automount_opts},credentials=${creds_file},gid=immich,uid=immich,file_mode=0660,dir_mode=0770" ];
   };
 
   swapDevices = [ ];

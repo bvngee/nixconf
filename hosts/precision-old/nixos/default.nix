@@ -35,6 +35,9 @@
   };
   users.users.immich.extraGroups = [ "video" "render" ];
 
+  # Give myself equal perms as immich to access the share
+  users.users.jack.extraGroups = [ "immich" ];
+
   # services.nginx = {
   #   enable = true;
   #   ena
