@@ -92,7 +92,11 @@
     };
   };
 
+  # Noise supresssion tool
   programs.noisetorch.enable = true;
+
+  # Monitors active playerctl clients to change default
+  services.playerctld.enable = true;
 
   # I believe pipewireLowLatency causes instability, so disabling
   # ### pipewireLowLatency ### solen from:
