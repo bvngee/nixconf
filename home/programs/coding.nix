@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   home.packages =
     let
       # Some dynamic executables are unpatched but are loaded by patched nixpkgs
@@ -22,14 +22,20 @@
         done
       '');
     in
-    with pkgs; [
-      # IDEs and Editors
-      # jetbrains.idea-oss # keeps getting stuck on "buildPhase: resolve project dependencies" ???
+    with pkgs; lib.optionals (config.host.isGraphical) [
+      # IDEs, Editors, GUI Tools
       vscode-fhs
+      sublime-merge
+      #jetbrains.idea-oss # keeps getting stuck on "buildPhase: resolve project dependencies" ???
+      kdePackages.kcachegrind # Callgrind visualizer
 
+      # Embedded
+      stlink-gui # includes st-flash util
+      stm32cubemx
+
+    ] ++ [
       # Misc
       sqlite-interactive
-      sublime-merge
       gnumake
       just
       dtc
@@ -37,8 +43,6 @@
       # Embedded
       openocd
       avrdude
-      stm32cubemx
-      stlink-gui # includes st-flash util
 
       # C/C++
       stdenv.cc # same C/C++ toolchain used to build nixpkgs packages
@@ -50,7 +54,6 @@
       cmake
       pkg-config
       valgrind
-      kdePackages.kcachegrind
       mesonlsp
 
       # Rust

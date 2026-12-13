@@ -6,6 +6,9 @@ in
 {
   # Some necessary packages related to the static files
   home.packages = with pkgs; [
+    yazi
+    joshuto
+  ] ++ lib.optionals (config.host.isGraphical) [
     (ironbar.overrideAttrs (src: rec {
       version = "0.19.0-149c0d0";
       src = pkgs.fetchFromGitHub {
@@ -21,8 +24,6 @@ in
         hash = cargoHash;
       };
     }))
-    yazi
-    joshuto
   ];
 
   xdg.configFile = {
