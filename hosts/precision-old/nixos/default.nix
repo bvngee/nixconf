@@ -1,5 +1,5 @@
 # Custom configuration for old beafy Dell Precision laptop
-{ lib, pkgs, ... }: {
+{ lib, pkgs, pkgsUnstable, ... }: {
   imports = [
     ./hardware-configuration.nix
     ./nvidia.nix
@@ -20,4 +20,23 @@
   hardware.graphics.extraPackages32 = [ pkgs.pkgsi686Linux.intel-media-driver ];
 
   system.stateVersion = "24.05";
+
+  # https://wiki.nixos.org/wiki/Immich
+  services.immich = {
+    enable = true;
+    package = pkgsUnstable.immich;
+    database.enable = true;
+    machine-learning.enable = true;
+
+    mediaLocation = "/mnt/formula_slug_media";
+
+    # null gives access to all hardware aacceleration devices
+    accelerationDevices = null;
+  };
+  users.users.immich.extraGroups = [ "video" "render" ];
+
+  # services.nginx = {
+  #   enable = true;
+  #   ena
+  # };
 }
