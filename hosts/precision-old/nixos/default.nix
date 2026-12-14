@@ -1,5 +1,5 @@
 # Custom configuration for old beafy Dell Precision laptop
-{ lib, pkgs, pkgsUnstable, ... }: {
+{ lib, config, pkgs, pkgsUnstable, ... }: {
   imports = [
     ./hardware-configuration.nix
     ./nvidia.nix
@@ -36,10 +36,15 @@
     # null gives access to all hardware aacceleration devices
     accelerationDevices = null;
   };
+  # services.immich-public-proxy = {
+  #   enable = true;
+  #   immichUrl = "https://media.formulaslug.com";
+  #   upload = true;
+  # };
   users.users.immich.extraGroups = [ "video" "render" ];
 
   # Give myself equal perms as immich to access the share
-  users.users.jack.extraGroups = [ "immich" ];
+  users.users.${config.host.mainUser}.extraGroups = [ "immich" ];
 
   # services.nginx = {
   #   enable = true;
