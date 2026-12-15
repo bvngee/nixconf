@@ -27,7 +27,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Extremely temporary; pending nvim config update
@@ -35,7 +35,7 @@
 
     # sometimes I want to update nixpkgs/nixpkgs-unstable without recompiling
     # linux drivers like nvidia. When I do feel like it, I can fast-forward this
-    nixpkgs-kernel-packages.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-kernel-packages.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # aic8800 USB kernel driver, for AX900 Wi-Fi USB Adapter (thanks Luca)
     nixpkgs-aic8800.url = "github:Cryolitia-Forks/nixpkgs/aic8800";
@@ -49,7 +49,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -2,7 +2,7 @@
 # https://www.hms-networks.com/support/general-downloads. The tarball
 # contained multiple drivers; This is only `ix_usb_can_2.0.xxx-REL.tgz`,
 # for "all USB-to-CAN V2 and USB-to-CAN-FD family adapters".
-{ lib, fetchurl, stdenv, kernel, kernelModuleMakeFlags, kmod, ... }:
+{ lib, fetchurl, stdenv, kernel, kmod, kernelModuleMakeFlags, ... }:
 let
   version = "2.0.520-REL";
 in
@@ -25,8 +25,6 @@ stdenv.mkDerivation {
     cd ../ix_usb_can_src
 
     sourceRoot=.
-    chmod -R u+w -- "$sourceRoot"
-    echo "sourceRoot=$sourceRoot"
 
     runHook postUnpack
   '';
@@ -39,28 +37,18 @@ stdenv.mkDerivation {
     })
   ];
 
-  kernel = kernel.dev;
-  kernelVersion = kernel.modDirVersion;
-
   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
 
+  # See the Makefile (socketcan-linux/ix_usb_can_2.0.520-REL/Makefile) for which
+  # variables need to be overridden. 
+  # Reference: https://wiki.nixos.org/wiki/Linux_kernel#Packaging_out-of-tree_kernel_modules
   makeFlags = kernelModuleMakeFlags ++ [
     "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
     "MOD_DIR=kernel/drivers/net/can/usb/ixxat_usb"
-    # this is not actually used, as we override installPhase
-    "DEST_DIR=$(out)/lib/modules/${kernel.modDirVersion}/$(MOD_DIR)"
+    "INSTALL_MOD_PATH=$(out)"
+    # We dont set DEST_DIR cuz we want to use `install_modules` target not `install`
   ];
-
-  # prevent default `make install`, which calls `depmod -a` (errored in my testing)
-  installPhase = ''
-    runHook preInstall
-
-    MOD_DIR=kernel/drivers/net/can/usb/ixxat_usb
-    DEST_DIR=$out/lib/modules/${kernel.modDirVersion}/$MOD_DIR
-    install -D $MOD_DIR/ix_usb_can.ko $DEST_DIR/ix_usb_can.ko
-
-    runHook postInstall
-  '';
+  installTargets = [ "modules_install" ];
 
   meta = {
     description = "SocketCAN Driver for Linux";

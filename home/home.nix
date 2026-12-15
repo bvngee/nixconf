@@ -28,7 +28,7 @@
     EDITOR = "nvim";
     VISUAL = "nvim";
     BROWSER = "firefox";
-    TERMINAL = "kitty";
-    MANPAGER = "nvim +Man\!";
+    TERMINAL = "ghostty";
+    MANPAGER = "nvim +Man!";
   };
 }

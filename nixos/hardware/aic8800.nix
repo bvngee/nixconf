@@ -27,7 +27,7 @@ let
   aic8800-usb = (config.boot.kernelPackages.callPackage
     "${inputs.nixpkgs-aic8800}/pkgs/os-specific/linux/aic8800/default.nix"
     { aic8800-firmware = aic8800-firmware; }
-  ).usb.overrideAttrs {
+  ).overrideAttrs {
     patches = [
       (builtins.toFile "patch_enable_2604_001f.txt" ''
         diff --git a/src/USB/aic8800/aic8800_fdrv/aicwf_usb.c b/src/USB/aic8800/aic8800_fdrv/aicwf_usb.c
@@ -56,6 +56,24 @@ let
          
       '')
     ];
+
+    makeFlags = config.boot.kernelPackages.kernelModuleMakeFlags ++ [
+      "KDIR=${config.boot.kernelPackages.kernel.dev}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/build"
+      "KERNELRELEASE=${config.boot.kernelPackages.kernel.modDirVersion}"
+      "INSTALL_MOD_PATH=$(out)"
+      "INSTALL_MOD_DIR=kernel/drivers/net/wireless/aic8800"
+      "INSTALL_MOD_STRIP=1"
+      "DEPMOD=true"
+    ];
+
+    outputs = [ "out" ];
+    installPhase = null;
+    installTargets = [ "modules_install" ];
+    installFlags = [
+      "-C"
+      "${config.boot.kernelPackages.kernel.dev}/lib/modules/${config.boot.kernelPackages.kernel.modDirVersion}/build"
+      "M=$(PWD)/src/USB/aic8800"
+    ];
   };
 in
 {
@@ -65,6 +83,7 @@ in
   boot.kernelModules = [
     "aic8800_fdrv"
     "aic_load_fw"
+
     # "aic_btusb"
   ];
   hardware.firmware = [
@@ -74,7 +93,7 @@ in
   # Make the dongle immediately modeswitch into WiFi dongle mode when plugged in.
   services.udev.extraRules = ''
     # Tenda AX9000 Wirelss USB Adapter - Perform USB modeswitch from mass storage device to aic8800 kernel driver
-    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="a69c", ATTR{idProduct}=="5723", RUN+="${pkgs.bash}/bin/bash -c 'sleep 2 && ${pkgs.usb-modeswitch}/bin/usb_modeswitch -KQ -v a69c -p 5723'"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="a69c", ATTR{idProduct}=="5723", RUN+="${pkgs.bash}/bin/bash -c 'sleep 5 && ${pkgs.usb-modeswitch}/bin/usb_modeswitch -KQ -v a69c -p 5723'"
 
     # ATTR{idVendor}=="a69c", ATTR{idProduct}=="5723", RUN+="$ {pkgsUnstable.usb-modeswitch}/lib/udev/usb_modeswitch '/%k'"
   '';

@@ -3,7 +3,7 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable = true; # Don't think I use anything that needs a jack server?
     alsa.enable = true;
     alsa.support32Bit = true;
     wireplumber.enable = true;

@@ -28,8 +28,8 @@
           "riscv32-linux" # qemu
           "riscv64-linux"
 
-          "wasm32-wasi" # wasmtime
-          "wasm64-wasi"
+          "wasm32-wasip1" # wasmtime
+          "wasm64-wasip1"
         ];
         "aarch64-linux" = [
           "x86_64-linux" # qemu
@@ -44,8 +44,8 @@
           "riscv32-linux" # qemu
           "riscv64-linux"
 
-          "wasm32-wasi" # wasmtime
-          "wasm64-wasi"
+          "wasm32-wasip1" # wasmtime
+          "wasm64-wasip1"
         ];
       };
     in

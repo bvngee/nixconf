@@ -34,3 +34,5 @@ To see the difference / what changes between generations:
 
 `nix profile diff-closures --profile /nix/var/nix/profiles/system`
 
+To see the definition of the various build Phases (stdenv/setup.sh):
+`nvim $(nix eval nixpkgs#stdenv.setup)`

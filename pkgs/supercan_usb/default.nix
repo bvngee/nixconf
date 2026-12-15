@@ -1,4 +1,4 @@
-{ fetchFromGitHub, stdenv, kernel, kmod, ... }:
+{ fetchFromGitHub, stdenv, kernel, kmod, kernelModuleMakeFlags, ... }:
 let
   version = "0.2.11";
 in
@@ -14,14 +14,7 @@ stdenv.mkDerivation {
     hash = "sha256-BqWK0jfrqgEibzvEkm4hLbM42XdHHv7ZJjwpBN3VNT0=";
   };
 
-  dontConfigure = true;
-
-  kernel = kernel.dev;
-  kernelVersion = kernel.modDirVersion;
-
-  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-
-  buildPhase = let
+  postUnpack = let
     supercan = fetchFromGitHub {
       owner = "jgressmann";
       repo = "supercan";
@@ -30,22 +23,41 @@ stdenv.mkDerivation {
       hash = "sha256-3BJ95MaQwJ9IaCJyX0J+3hzkndhGeS5Vqo9AQxPm95s=";
     };
   in ''
-    cd supercan_usb-0.2.11
-
+    cd $sourceRoot/supercan_usb-0.2.11
     cp -r ${supercan}/src/supercan.h .
 
-    make V=1 KERNELRELEASE=$(uname -r) -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$PWD
+    sourceRoot=.
+    echo $sourceRoot
   '';
 
-  # prevent default `make install`, which calls `depmod -a` (errored in my testing)
-  installPhase = ''
-    runHook preInstall
+  # dontConfigure = true;
+  # kernel = kernel.dev;
+  # kernelVersion = kernel.modDirVersion;
 
-    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc
-    cp supercan_usb.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/
+  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
 
-    runHook postInstall
-  '';
+  # Reference: https://wiki.nixos.org/wiki/Linux_kernel#Packaging_out-of-tree_kernel_modules
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KERNELRELEASE=${kernel.modDirVersion}"
+    "INSTALL_MOD_PATH=$(out)"
+  ];
+
+  # This kernel module doesn't provide a real Makefile, so we have to fake it
+  # here almost completely :skull:
+
+  buildTargets = [ "modules" ];
+  buildFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+  ];
+
+  installTargets = [ "modules_install" ];
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+  ];
 
   meta = {
     description = "SuperCAN Linux Driver";

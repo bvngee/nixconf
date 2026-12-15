@@ -63,14 +63,14 @@
       ];
 
       # for ALT-C keybind (cd)
-      changeDirWidgetCommand = "fd --no-hidden --type d";
+      changeDirWidget.command = "fd --no-hidden --type d";
       # too noisy:
       # changeDirWidgetOptions = "--preview 'eza --icons --tree {} | head -200'";
 
       # for CTRL-T keybind (find file or directory)
-      fileWidgetCommand = "fd --hidden"; # this shows hidden files, do I want that?
+      fileWidget.command = "fd --hidden"; # this shows hidden files, do I want that?
       # for CTRL-R keybind (command history search)
-      historyWidgetOptions = [ "--tiebreak=begin,chunk" ];
+      historyWidget.options = [ "--tiebreak=begin,chunk" ];
     };
 
     # faster/simpler `find` alternative
