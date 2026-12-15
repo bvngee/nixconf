@@ -36,12 +36,12 @@
     # null gives access to all hardware aacceleration devices
     accelerationDevices = null;
   };
-  # services.immich-public-proxy = {
-  #   enable = true;
-  #   immichUrl = "https://media.formulaslug.com";
-  #   upload = true;
-  # };
   users.users.immich.extraGroups = [ "video" "render" ];
+  services.immich-public-proxy = {
+    enable = true;
+    immichUrl = "https://media.formulaslug.com";
+    upload.enable = true;
+  };
 
   # Give myself equal perms as immich to access the share
   users.users.${config.host.mainUser}.extraGroups = [ "immich" ];
