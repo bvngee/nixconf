@@ -3,6 +3,7 @@
   # Partially stolen from nixos-hardware
   hardware.nvidia = {
     nvidiaSettings = true;
+    nvidiaPersistenced = true; # keep gpu awake for headless operation
     modesetting.enable = true;
     powerManagement.enable = false; # not new enough to support this
     open = false;
