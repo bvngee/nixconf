@@ -47,7 +47,7 @@
     dotenv-cli
     net-tools
     pandoc
-    exiftools
+    exiftool
   ];
 
   programs = {
