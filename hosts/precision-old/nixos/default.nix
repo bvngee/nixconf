@@ -39,7 +39,8 @@
   users.users.immich.extraGroups = [ "video" "render" ];
   services.immich-public-proxy = {
     enable = true;
-    immichUrl = "https://media.formulaslug.com";
+    immichUrl = "http://localhost:2283";
+    publicBaseUrl = "https://media.formulaslug.com";
     upload.enable = true;
   };
 
