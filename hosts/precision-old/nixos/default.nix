@@ -22,6 +22,9 @@
   system.stateVersion = "24.05";
 
   # https://wiki.nixos.org/wiki/Immich
+  # Notes:
+  # - how I upload from zip folder:             immich-go upload from-folder --server=http://precision-old.local:2283 --api-key=P7NOwDnTRdEBYsqWJMuftahXimXLsy7ZAgQg7I9Xx6E --pause-immich-jobs=true --concurrent-tasks=12 --manage-raw-jpeg=StackCoverRaw --manage-burst=Stack --manage-heic-jpeg=StackCoverJPG --into-album="FS Comp 2026" --tag="import/2026-12-14" ./folder.zip
+  # - how I upload from google photos takeout:  immich-go upload from-google-photos --server=http://precision-old.local:2283 --api-key=P7NOwDnTRdEBYsqWJMuftahXimXLsy7ZAgQg7I9Xx6E --concurrent-tasks=12 --sync-albums --manage-raw-jpeg=StackCoverRaw --manage-burst=Stack --manage-heic-jpeg=StackCoverJPG ./takeout-xxx-1.zip
   services.immich = {
     enable = true;
     package = pkgsUnstable.immich;
@@ -29,9 +32,9 @@
     database.enable = true;
     machine-learning.enable = true;
 
-    # Bind to all interfaces
+    # Bind http server to all interfaces
     host = "";
-    # Open 2283 port. This is fine because we won't port-forward anything and
+    # Open http server port. This is fine because we won't port-forward anything and
     # will only use the tailscale interface behind nginx on my oci server
     openFirewall = true;
 
@@ -43,7 +46,7 @@
   };
   users.users.immich.extraGroups = [ "video" "render" ];
 
-  # I don't really think this interface will work for us at scale
+  # I don't really think immich-public-proxy's interface will work for us at scale
   # services.immich-public-proxy = {
   #   enable = false;
   #   immichUrl = "http://localhost:2283";
