@@ -25,24 +25,31 @@
   services.immich = {
     enable = true;
     package = pkgsUnstable.immich;
+
     database.enable = true;
     machine-learning.enable = true;
 
     # Bind to all interfaces
     host = "";
+    # Open 2283 port. This is fine because we won't port-forward anything and
+    # will only use the tailscale interface behind nginx on my oci server
+    openFirewall = true;
 
+    # Path to Samba mount
     mediaLocation = "/mnt/formula_slug_media";
 
     # null gives access to all hardware aacceleration devices
     accelerationDevices = null;
   };
   users.users.immich.extraGroups = [ "video" "render" ];
-  services.immich-public-proxy = {
-    enable = true;
-    immichUrl = "http://localhost:2283";
-    publicBaseUrl = "https://media.formulaslug.com";
-    upload.enable = true;
-  };
+
+  # I don't really think this interface will work for us at scale
+  # services.immich-public-proxy = {
+  #   enable = false;
+  #   immichUrl = "http://localhost:2283";
+  #   publicBaseUrl = "https://media.formulaslug.com";
+  #   upload.enable = true;
+  # };
 
   # Give myself equal perms as immich to access the share
   users.users.${config.host.mainUser}.extraGroups = [ "immich" ];
