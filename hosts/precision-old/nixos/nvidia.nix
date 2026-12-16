@@ -3,7 +3,7 @@
   # Partially stolen from nixos-hardware
   hardware.nvidia = {
     nvidiaSettings = true;
-    nvidiaPersistenced = true; # keep gpu awake for headless operation
+    nvidiaPersistenced = true; # keep gpu awake for headless operation. Also allows boost clock from 696Mhz to 1038Mhz!
     modesetting.enable = true;
     powerManagement.enable = false; # not new enough to support this
     open = false;
