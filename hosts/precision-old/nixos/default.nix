@@ -21,6 +21,26 @@
 
   system.stateVersion = "24.05";
 
+  # So we can consistently port-forward using ipv4 with xfinity app
+  networking.enableIPv6 = false;
+
+  # services.caddy = {
+  #   enable = true;
+  #   email = config.host.mainUserEmail;
+  #   openFirewall = true;
+  #
+  #   virtualHosts."media.formulaslug.com" = {
+  #     extraConfig = ''
+  #       reverse_proxy localhost:2283
+  #     '';
+  #   };
+  #   virtualHosts."cameron.media" = {
+  #     extraConfig = ''
+  #       reverse_proxy pint.local:2083
+  #     '';
+  #   };
+  # };
+
   # https://wiki.nixos.org/wiki/Immich
   # Notes:
   # - how I upload from zip folder:             immich-go upload from-folder --server=http://precision-old.local:2283 --api-key=P7NOwDnTRdEBYsqWJMuftahXimXLsy7ZAgQg7I9Xx6E --pause-immich-jobs=true --concurrent-tasks=12 --manage-raw-jpeg=StackCoverRaw --manage-burst=Stack --manage-heic-jpeg=StackCoverJPG --into-album="FS Comp 2026" --tag="import/2026-12-14" ./folder.zip
@@ -34,8 +54,10 @@
 
     # Bind http server to all interfaces
     host = "";
-    # Open http server port. This is fine because we won't port-forward anything and
-    # will only use the tailscale interface behind nginx on my oci server
+    # # Open http server port. This is fine because we won't port-forward anything and
+    # # will only use the tailscale interface behind nginx on my oci server
+    # openFirewall = true;
+    # Use Caddy reverse proxy to serve this.
     openFirewall = true;
 
     # Path to Samba mount

@@ -14,6 +14,14 @@
   # Linux power management interface, specifically used for hardware integrations
   services.acpid.enable = true;
 
+  # Hibernate plzzz
+  systemd.sleep.settings.Sleep = {
+    MemorySleepMode = "deep";
+    AllowHiberation = "yes";
+    AllowSuspendThenHibernate = "yes";
+    SuspendState = "mem";
+  };
+
   services.tuned = {
     enable = config.host.isGraphical;
 
