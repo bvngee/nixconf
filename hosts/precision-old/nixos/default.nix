@@ -24,22 +24,17 @@
   # So we can consistently port-forward using ipv4 with xfinity app
   networking.enableIPv6 = false;
 
-  # services.caddy = {
-  #   enable = true;
-  #   email = config.host.mainUserEmail;
-  #   openFirewall = true;
-  #
-  #   virtualHosts."media.formulaslug.com" = {
-  #     extraConfig = ''
-  #       reverse_proxy localhost:2283
-  #     '';
-  #   };
-  #   virtualHosts."cameron.media" = {
-  #     extraConfig = ''
-  #       reverse_proxy pint.local:2083
-  #     '';
-  #   };
-  # };
+  services.caddy = {
+    enable = true;
+    email = config.host.mainUserEmail;
+    openFirewall = true;
+
+    virtualHosts."media.formulaslug.com" = {
+      extraConfig = ''
+        reverse_proxy localhost:2283
+      '';
+    };
+  };
 
   # https://wiki.nixos.org/wiki/Immich
   # Notes:
@@ -58,7 +53,7 @@
     # # will only use the tailscale interface behind nginx on my oci server
     # openFirewall = true;
     # Use Caddy reverse proxy to serve this.
-    openFirewall = true;
+    openFirewall = false;
 
     # Path to Samba mount
     mediaLocation = "/mnt/formula_slug_media";
