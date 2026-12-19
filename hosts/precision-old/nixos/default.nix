@@ -29,9 +29,6 @@
     email = config.host.mainUserEmail;
     openFirewall = true;
 
-    # testing
-    acmeCA = "https://acme-staging-v02.api.letsencrypt.org/directory";
-
     virtualHosts."media.formulaslug.com" = {
       extraConfig = ''
         reverse_proxy localhost:2283
